@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>章节测验（没有视频）</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  #prevNextFocusNext {
+    display: inline-block; padding: 8px 18px; margin-top: 10px;
+    background: #1f6feb; color: #fff; cursor: pointer; border-radius: 4px;
+  }
+  .quiz { border: 1px solid #ccc; padding: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <h2>3.7 章节测验</h2>
+  <div class="quiz">
+    <p>1. 下列关于学术规范的表述，正确的是（ ）</p>
+    <label><input type="radio" name="q1"> A. ……</label><br>
+    <label><input type="radio" name="q1"> B. ……</label>
+  </div>
+
+  <div id="prevNextFocusNext"
+       class="jb_btn jb_btn_92 fs14 prev_next next fr btnWidAuto"
+       onclick="window.__nextClicked = (window.__nextClicked||0)+1;">下一节</div>
+
+<script>
+  window.__nextClicked = 0;
+  // 有没有视频？没有。脚本应该若干秒后自己点“下一节”。
+</script>
+</body>
+</html>

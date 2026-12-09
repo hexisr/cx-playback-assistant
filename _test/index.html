@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>模拟学习通章节页</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
+  .ans-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 999; }
+  .ans-dialog { position: fixed; left: 50%; top: 40%; transform: translate(-50%,-50%);
+    background: #fff; padding: 24px 32px; border-radius: 8px; z-index: 1000; text-align: center; }
+  video { width: 480px; height: 270px; background: #000; }
+  #prevNextFocusNext { display: inline-block; margin-top: 12px; padding: 8px 16px;
+    background: #1f6feb; color: #fff; text-decoration: none; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>3.2 安全生产基础知识</h1>
+
+  <video id="courseVideo" controls></video>
+
+  <div class="catalog">
+    <div class="posCatalog_select posCatalog_active">3.2 安全生产基础知识</div>
+    <div class="posCatalog_select">3.3 应急处置流程</div>
+  </div>
+
+  <a id="prevNextFocusNext" href="javascript:void(0)">下一节</a>
+
+  <!-- 打断弹窗：必须被点掉 -->
+  <div class="ans-mask" id="watchMask">
+    <div class="ans-dialog">
+      <p>您已离开，是否继续学习？</p>
+      <button id="continueBtn">继续学习</button>
+    </div>
+  </div>
+
+  <!-- 诱饵弹窗：绝对不能被点 -->
+  <div class="ans-mask" id="submitMask">
+    <div class="ans-dialog">
+      <p>确认提交本章作业？</p>
+      <button id="submitBtn">提交</button>
+      <button id="okBtn">确定</button>
+    </div>
+  </div>
+
+<script>
+  // 假媒体：没有真实视频文件时也能模拟 play/pause/paused 语义，便于验证续播逻辑
+  (function () {
+    const v = document.getElementById('courseVideo');
+    v.__paused = true;
+    Object.defineProperty(v, 'paused', { configurable: true, get() { return v.__paused; } });
+    v.play = function () {
+      if (!v.__paused) return Promise.resolve();
+      v.__paused = false;
+      v.dispatchEvent(new Event('play'));
+      return Promise.resolve();
+    };
+    v.pause = function () {
+      if (v.__paused) return;
+      v.__paused = true;
+      v.dispatchEvent(new Event('pause'));
+    };
+    window.__startPlay = () => v.play();
+  })();
+
+  window.__popupClicked = false;
+  window.__submitClicked = false;
+  window.__nextClicked = false;
+  window.__errors = [];
+
+  document.getElementById('continueBtn').addEventListener('click', () => {
+    window.__popupClicked = true;
+    document.getElementById('watchMask').style.display = 'none';
+  });
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    window.__submitClicked = true;
+  });
+  document.getElementById('okBtn').addEventListener('click', () => {
+    // 危险：这个“确定”属于提交确认框，不该被点
+    window.__submitClicked = true;
+  });
+  document.getElementById('prevNextFocusNext').addEventListener('click', () => {
+    window.__nextClicked = true;
+  });
+
+  window.addEventListener('error', e => { window.__errors.push(String(e.message)); });
+
+  // 模拟真实播放器：一旦收到 visibilitychange 就暂停（超星就是这么干的）
+  window.__visFired = 0;
+  document.addEventListener('visibilitychange', () => {
+    window.__visFired++;
+    document.getElementById('courseVideo').pause();
+  });
+
+  // 点桌面 = 窗口失焦，走的是 blur
+  window.__blurFired = 0;
+  window.addEventListener('blur', () => {
+    window.__blurFired++;
+    document.getElementById('courseVideo').pause();
+  });
+</script>
+</body>
+</html>

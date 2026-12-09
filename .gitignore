@@ -1,0 +1,9 @@
+# 依赖与运行时产物
+node_modules/
+launcher/edge-profile/
+_test/.edge-profile*/
+_test/frames/
+*.log
+.DS_Store
+Thumbs.db
+.edge-profile*/

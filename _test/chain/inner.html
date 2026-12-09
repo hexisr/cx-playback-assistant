@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>内层：视频播放器</title></head>
+<body>
+  <p>内层播放器（视频在这里，没有“下一节”按钮）</p>
+  <video id="v" controls></video>
+<script>
+  // 假媒体：可模拟 play / pause / ended
+  (function () {
+    const v = document.getElementById('v');
+    v.__paused = true;
+    v.__ended = false;
+    Object.defineProperty(v, 'paused', { configurable: true, get() { return v.__paused; } });
+    Object.defineProperty(v, 'ended', { configurable: true, get() { return v.__ended; } });
+    Object.defineProperty(v, 'duration', { configurable: true, get() { return 376; } });
+    Object.defineProperty(v, 'currentTime', {
+      configurable: true,
+      get() { return v.__t || 0; },
+      set(x) { v.__t = x; }
+    });
+    v.play = function () { v.__paused = false; v.dispatchEvent(new Event('play')); return Promise.resolve(); };
+    v.pause = function () { if (v.__paused) return; v.__paused = true; v.dispatchEvent(new Event('pause')); };
+
+    // 供测试调用：只标记结束，不派发事件（验证轮询兜底）
+    window.__finishSilently = function () { v.__ended = true; v.__paused = true; v.__t = 376; };
+    // 供测试调用：正常派发 ended（验证事件链路）
+    window.__finishWithEvent = function () {
+      v.__ended = true; v.__paused = true; v.__t = 376;
+      v.dispatchEvent(new Event('ended'));
+    };
+  })();
+</script>
+</body>
+</html>

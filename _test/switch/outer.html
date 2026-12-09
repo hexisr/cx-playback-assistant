@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>外层：章节页</title>
+<style>
+  body{font-family:sans-serif;margin:12px}
+  #prevNextFocusNext{display:inline-block;padding:8px 18px;margin-top:10px;background:#1f6feb;color:#fff;cursor:pointer;border-radius:4px}
+  iframe{width:420px;height:160px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+  <div id="prevNextFocusNext"
+       class="jb_btn jb_btn_92 fs14 prev_next next fr btnWidAuto"
+       onclick="window.__nextClicked=(window.__nextClicked||0)+1;">下一节</div>
+  <iframe id="container" src="child_video.html"></iframe>
+<script>window.__nextClicked = 0;</script>
+</body>
+</html>

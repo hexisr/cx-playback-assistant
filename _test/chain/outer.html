@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>外层：章节页</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  #prevNextFocusNext {
+    display: inline-block; padding: 8px 18px; margin-top: 10px;
+    background: #1f6feb; color: #fff; cursor: pointer; border-radius: 4px;
+  }
+  iframe { width: 520px; height: 220px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+  <h2>外层章节页（真正的“下一节”在这里）</h2>
+
+  <!-- 复刻超星的真实结构：DIV + onclick，不是 a 标签 -->
+  <div id="prevNextFocusNext"
+       class="jb_btn jb_btn_92 fs14 prev_next next fr btnWidAuto"
+       onclick="window.__nextClicked = true;">下一节</div>
+
+  <iframe id="iframe" src="middle.html"></iframe>
+
+<script>
+  window.__nextClicked = 0;
+</script>
+</body>
+</html>

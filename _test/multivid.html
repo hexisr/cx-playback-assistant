@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>一个章节两个视频</title>
+<style>
+  body{font-family:sans-serif;margin:12px}
+  video{width:300px;height:170px;background:#000;margin-right:10px}
+  #prevNextFocusNext{display:inline-block;padding:8px 18px;margin-top:10px;background:#1f6feb;color:#fff;cursor:pointer;border-radius:4px}
+</style>
+</head>
+<body>
+  <h2>3.1 两个视频的章节</h2>
+  <video id="v1"></video>
+  <video id="v2"></video>
+  <div id="prevNextFocusNext"
+       class="jb_btn jb_btn_92 fs14 prev_next next fr btnWidAuto"
+       onclick="window.__nextClicked=(window.__nextClicked||0)+1;">下一节</div>
+<script>
+  window.__nextClicked = 0;
+
+  function fakeMedia(v) {
+    v.__paused = true;
+    v.__ended = false;
+    Object.defineProperty(v, 'paused', { configurable: true, get() { return v.__paused; } });
+    Object.defineProperty(v, 'ended', { configurable: true, get() { return v.__ended; } });
+    Object.defineProperty(v, 'duration', { configurable: true, get() { return 120; } });
+    Object.defineProperty(v, 'currentTime', {
+      configurable: true,
+      get() { return v.__t || 0; },
+      set(x) { v.__t = x; }
+    });
+    v.play = function () {
+      if (!v.__paused) return Promise.resolve();
+      v.__paused = false;
+      v.dispatchEvent(new Event('play'));
+      return Promise.resolve();
+    };
+    v.pause = function () {
+      if (v.__paused) return;
+      v.__paused = true;
+      v.dispatchEvent(new Event('pause'));
+    };
+    v.__finish = function () {
+      v.__ended = true;
+      v.__paused = true;
+      v.__t = 120;
+      v.dispatchEvent(new Event('ended'));
+    };
+  }
+
+  fakeMedia(document.getElementById('v1'));
+  fakeMedia(document.getElementById('v2'));
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>容器：有视频的章节</title></head>
+<body>
+  <p>这一节有视频，2 秒后模拟切到“测验章节”</p>
+  <video id="v"></video>
+<script>
+  // 让脚本能接管到一个“视频”
+  (function(){
+    const v = document.getElementById('v');
+    v.__paused = true;
+    Object.defineProperty(v, 'paused', { configurable: true, get(){ return v.__paused; } });
+    Object.defineProperty(v, 'ended', { configurable: true, get(){ return false; } });
+    Object.defineProperty(v, 'duration', { configurable: true, get(){ return 100; } });
+    v.play = function(){ v.__paused = false; v.dispatchEvent(new Event('play')); return Promise.resolve(); };
+    v.pause = function(){ v.__paused = true; v.dispatchEvent(new Event('pause')); };
+  })();
+
+  // 2 秒后：视频消失，容器换成没有视频的页面（等价于切到测验章节）
+  setTimeout(() => {
+    document.getElementById('v').remove();
+    setTimeout(() => { location.replace('child_empty.html'); }, 200);
+  }, 2000);
+</script>
+</body>
+</html>

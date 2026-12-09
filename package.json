@@ -1,0 +1,16 @@
+{
+  "name": "cx-playback-assistant",
+  "version": "1.4.1",
+  "private": true,
+  "description": "Chaoxing (学习通) web player assistant: auto-continue, auto-next, background keep-alive",
+  "type": "module",
+  "scripts": {
+    "test": "node _test/run-test.mjs",
+    "test:injector": "node _test/run-injector-test.mjs",
+    "test:chain": "node _test/run-chain-test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
